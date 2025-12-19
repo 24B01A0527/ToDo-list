@@ -1,0 +1,209 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 220 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 174 60% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 220 20% 30%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 174 50% 92%;
+    --accent-foreground: 174 60% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 174 60% 40%;
+
+    --radius: 0.75rem;
+
+    /* Priority colors */
+    --priority-high: 0 72% 51%;
+    --priority-high-bg: 0 72% 95%;
+    --priority-medium: 38 92% 50%;
+    --priority-medium-bg: 38 92% 95%;
+    --priority-low: 142 71% 45%;
+    --priority-low-bg: 142 71% 95%;
+
+    /* Task states */
+    --task-completed: 220 10% 70%;
+    --task-completed-bg: 40 15% 96%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 20% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 20% / 0.05), 0 2px 4px -2px hsl(220 20% 20% / 0.03);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 20% / 0.05), 0 4px 6px -4px hsl(220 20% 20% / 0.03);
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 174 60% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 174 40% 20%;
+    --accent-foreground: 174 60% 70%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 174 60% 50%;
+
+    --priority-high: 0 72% 60%;
+    --priority-high-bg: 0 72% 15%;
+    --priority-medium: 38 92% 55%;
+    --priority-medium-bg: 38 92% 15%;
+    --priority-low: 142 71% 50%;
+    --priority-low-bg: 142 71% 15%;
+
+    --task-completed: 220 10% 45%;
+    --task-completed-bg: 220 15% 12%;
+
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -4px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .task-card {
+    @apply bg-card rounded-xl p-4 transition-all duration-200;
+    box-shadow: var(--shadow-md);
+  }
+
+  .task-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+
+  .task-completed {
+    @apply opacity-60;
+    background: hsl(var(--task-completed-bg));
+  }
+
+  .priority-high {
+    background: hsl(var(--priority-high-bg));
+    color: hsl(var(--priority-high));
+  }
+
+  .priority-medium {
+    background: hsl(var(--priority-medium-bg));
+    color: hsl(var(--priority-medium));
+  }
+
+  .priority-low {
+    background: hsl(var(--priority-low-bg));
+    color: hsl(var(--priority-low));
+  }
+
+  .checkbox-custom {
+    @apply w-5 h-5 rounded-full border-2 border-muted-foreground/40 flex items-center justify-center cursor-pointer transition-all duration-200;
+  }
+
+  .checkbox-custom:hover {
+    @apply border-primary;
+  }
+
+  .checkbox-custom.checked {
+    @apply bg-primary border-primary;
+  }
+
+  .strike-through {
+    @apply line-through text-muted-foreground;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+.animate-checkmark {
+  animation: checkmark 0.2s ease-out;
+}
